@@ -1,0 +1,14 @@
+{
+  "typeAcquisition": {
+    "include": [
+      "three"
+    ]
+  },
+  "compilerOptions": {
+    "target": "es2024",
+    "module": "es6"
+  },
+  "exclude": [
+    "node_modules"
+  ]
+}
