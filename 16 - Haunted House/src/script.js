@@ -8,6 +8,7 @@ import { metalness } from 'three/src/nodes/core/PropertyNode';
 /**
  * Base
  */
+
 // Debug
 // const gui = new GUI();
 
@@ -166,15 +167,25 @@ const customRoofNormalTexture = texturesLoader.load(
 
 customRoofColorTexture.colorSpace = THREE.SRGBColorSpace;
 
+// prettier-ignore
 const customRoofPosition = new Float32Array([
-    -1, 0, -1, 1, 0, -1, 1, 0, 1, -1, 0, -1, 1, 0, 1, -1, 0, 1, -1, 0, -1, 0,
-    1.5, 0, 1, 0, -1, 1, 0, -1, 0, 1.5, 0, 1, 0, 1, 1, 0, 1, 0, 1.5, 0, -1, 0,
-    1, -1, 0, 1, 0, 1.5, 0, -1, 0, -1,
-]);
+    -1, 0, -1,  1, 0,  -1,   1, 0,  1,
+    -1, 0, -1,  1, 0,   1,  -1, 0,  1,
 
+    -1, 0, -1,  0, 1.5, 0,   1, 0, -1,
+     1, 0, -1,  0, 1.5, 0,   1, 0,  1,
+     1, 0,  1,  0, 1.5, 0,  -1, 0,  1,
+    -1, 0,  1,  0, 1.5, 0,  -1, 0, -1,
+]);
+// prettier-ignore
 const customRoofUV = new Float32Array([
-    0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1, 0, 0, 0.5, 1, 1, 0, 0, 0, 0.5, 1, 1, 0,
-    0, 0, 0.5, 1, 1, 0, 0, 0, 0.5, 1, 1, 0,
+    0, 0, 1, 0, 1, 1,
+    0, 0, 1, 1, 0, 1,
+
+    0, 0, 0.5, 1, 1, 0,
+    0, 0, 0.5, 1, 1, 0,
+    0, 0, 0.5, 1, 1, 0,
+    0, 0, 0.5, 1, 1, 0,
 ]);
 
 const customRoofGeometry = new THREE.BufferGeometry();
@@ -342,6 +353,7 @@ for (let i = 0; i < 30; i++) {
 /**
  * Lights
  */
+
 // Ambient light
 const ambientLight = new THREE.AmbientLight('#86cdff', 0.275);
 scene.add(ambientLight);
@@ -365,6 +377,7 @@ scene.add(ghost1, ghost2, ghost3);
 /**
  * Sizes
  */
+
 const sizes = {
     width: window.innerWidth,
     height: window.innerHeight,
@@ -387,6 +400,7 @@ window.addEventListener('resize', () => {
 /**
  * Camera
  */
+
 // Base camera
 const camera = new THREE.PerspectiveCamera(
     75,
@@ -406,6 +420,7 @@ controls.enableDamping = true;
 /**
  * Renderer
  */
+
 const renderer = new THREE.WebGLRenderer({
     canvas: canvas,
 });
@@ -470,6 +485,7 @@ scene.fog = new THREE.FogExp2('#043440', 0.1);
 /**
  * Animate
  */
+
 const timer = new Timer();
 
 const tick = () => {
